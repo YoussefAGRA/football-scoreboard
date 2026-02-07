@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tournoi FIFA - Ligue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Tournoi FIFA — Mode Ligue</h1>
+    <p class="muted">Ajoute les joueurs, saisis les matchs, et le classement se calcule automatiquement.</p>
+  </header>
+
+  <main class="container grid">
+    <!-- Joueurs -->
+    <section class="card">
+      <h2>Joueurs</h2>
+      <div class="row">
+        <input id="playerName" type="text" placeholder="Nom du joueur (ex: Youssef)" />
+        <button id="addPlayerBtn">Ajouter</button>
+      </div>
+
+      <div class="row gap">
+        <button class="secondary" id="clearPlayersBtn">Supprimer tous les joueurs</button>
+        <button class="danger" id="resetAllBtn">Réinitialiser tout</button>
+      </div>
+
+      <ul id="playersList" class="list"></ul>
+      <p class="muted small">Astuce: évite les noms identiques.</p>
+    </section>
+
+    <!-- Ajouter un match -->
+    <section class="card">
+      <h2>Ajouter un match</h2>
+
+      <div class="row">
+        <label class="label">Joueur 1</label>
+        <select id="p1Select"></select>
+      </div>
+
+      <div class="row">
+        <label class="label">Joueur 2</label>
+        <select id="p2Select"></select>
+      </div>
+
+      <div class="row">
+        <label class="label">Score J1</label>
+        <input id="s1" type="number" min="0" value="0"/>
+      </div>
+
+      <div class="row">
+        <label class="label">Score J2</label>
+        <input id="s2" type="number" min="0" value="0"/>
+      </div>
+
+      <button id="addMatchBtn" class="full">Enregistrer le match</button>
+      <p id="msg" class="msg" aria-live="polite"></p>
+    </section>
+
+    <!-- Classement -->
+    <section class="card span-2">
+      <div class="between">
+        <h2>Classement</h2>
+        <div class="row gap">
+          <button class="secondary" id="exportJsonBtn">Exporter</button>
+          <label class="checkbox">
+            <input type="checkbox" id="hideEmptyPlayers" checked />
+            Masquer joueurs sans matchs
+          </label>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Joueur</th>
+              <th>MJ</th>
+              <th>V</th>
+              <th>N</th>
+              <th>D</th>
+              <th>BP</th>
+              <th>BC</th>
+              <th>Diff</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Matchs -->
+    <section class="card span-2">
+      <div class="between">
+        <h2>Matchs</h2>
+        <button class="secondary" id="clearMatchesBtn">Supprimer tous les matchs</button>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Joueur 1</th>
+              <th>Score</th>
+              <th>Joueur 2</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="matchesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container muted small">
+    Sauvegarde automatique dans le navigateur (localStorage).
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
